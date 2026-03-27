@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>太陽日計算器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #4facfe;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00c6ff;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>太陽日計算器</h1>
+    <input id="dateInput" placeholder="輸入 2/1">
+    <br>
+    <button onclick="calc()">計算</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calc() {
+      const input = document.getElementById("dateInput").value;
+      const parts = input.split("/");
+      if (parts.length !== 2) {
+        document.getElementById("result").innerText = "格式錯誤";
+        return;
+      }
+      const m = parseInt(parts[0]);
+      const d = parseInt(parts[1]);
+
+      const days = [31,28,31,30,31,30,31,31,30,31,30,31];
+      let sum = d;
+      for (let i = 0; i < m - 1; i++) {
+        sum += days[i];
+      }
+      document.getElementById("result").innerText = "第 " + sum + " 天";
+    }
+  </script>
+</body>
+</html>
